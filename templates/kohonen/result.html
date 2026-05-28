@@ -1,0 +1,59 @@
+{% extends 'base.html' %} {% block title %}Kết quả Kohonen{% endblock %} {%
+block content %}
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Kết quả Phân cụm Kohonen</h2>
+
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white fw-bold">
+          Thông số đã dùng
+        </div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            Số cụm (k): <strong>{{ result.k_used }}</strong>
+          </li>
+          <li class="list-group-item">
+            Vòng lặp (Max Iters): <strong>{{ result.max_iters_used }}</strong>
+          </li>
+          <li class="list-group-item">
+            Learning Rate: <strong>{{ result.lr_used }}</strong>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-header bg-success text-white fw-bold">
+          Trọng số các Nơ-ron (Tâm cụm)
+        </div>
+        <div class="card-body">
+          <ul class="list-group">
+            {% for w in result.weights %}
+            <li class="list-group-item">Cụm {{ loop.index }}: {{ w }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-3 text-center">
+        <a
+          href="{{ url_for('kohonen_index') }}"
+          class="btn btn-outline-secondary"
+          >Phân cụm file khác</a
+        >
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white fw-bold">
+          Bảng dữ liệu đã phân nhãn
+        </div>
+        <div class="card-body overflow-auto" style="max-height: 500px">
+          {{ result.data_with_labels | safe }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

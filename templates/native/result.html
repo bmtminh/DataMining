@@ -1,0 +1,60 @@
+{% extends "base.html" %} 
+
+{% block title %}Kết quả phân lớp Naïve Bayes{% endblock %} 
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Kết Quả Phân Lớp Naïve Bayes</h2>
+  
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+      <strong>Thông số mô hình</strong>
+    </div>
+    <div class="card-body">
+      <ul>
+        <li><strong>Cột mục tiêu (Target/Label):</strong> <span class="badge bg-success">{{ selected_target }}</span></li>
+        <li><strong>Tỷ lệ tập Test:</strong> {{ current_test_size }}%</li>
+        <li><strong>Tỷ lệ tập Train:</strong> {{ 100 - current_test_size }}%</li>
+        <li><strong>Các thuộc tính đầu vào (Features):</strong> 
+            {% for col in columns if col != selected_target %}
+                <span class="badge bg-secondary">{{ col }}</span>
+            {% endfor %}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header bg-info text-white">
+      <strong>Đánh giá độ chính xác (Accuracy)</strong>
+    </div>
+    <div class="card-body">
+      <table class="table table-bordered table-striped text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>Thuật toán</th>
+            <th>Độ chính xác (Accuracy)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Naïve Bayes (Không làm trơn)</td>
+            <td class="text-danger fw-bold">{{ "%.2f"|format(accuracy_nb_no_smoothing * 100) }}%</td>
+          </tr>
+          <tr>
+            <td>Naïve Bayes (Có làm trơn Laplace)</td>
+            <td class="text-success fw-bold">{{ "%.2f"|format(accuracy_nb_with_smoothing * 100) }}%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="text-muted mt-2">
+        <em>* Làm trơn Laplace (Laplace Smoothing) giúp giải quyết vấn đề xác suất bằng 0 khi gặp dữ liệu mới chưa từng xuất hiện trong tập Train.</em>
+      </p>
+    </div>
+  </div>
+
+  <div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('action_native') }}" class="btn btn-secondary px-4">Quay lại phân tích file khác</a>
+  </div>
+</div>
+{% endblock %}

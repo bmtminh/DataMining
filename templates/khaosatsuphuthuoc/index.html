@@ -1,0 +1,92 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Khảo sát sự	phụ	thuộc tính{% endblock %}
+
+{% block content %}
+<h1 style=" text-align: center;">Khảo sát sự phụ thuộc tính</h1>
+<div style="margin: 30px;">
+
+
+<form action="{{ url_for('action_khaosatsuphuthuoc') }}" method="post" enctype="multipart/form-data">
+    <label for="file">Chọn file Excel:</label>
+    <input id="fileInput" type="file" name="file" required><br><br>
+    <label for="col_qd">Khảo sát sự	phụ	thuộc thuộc	tính C=:</label>
+    <input type="text" name="col_qd" required><br><br>
+    <label for="col1"> Vào B =	{:</label>
+    <input type="text" name="col1" required>
+    <input type="text" name="col2" required>
+    
+    <label for="col2">}</label>
+    <br>
+   
+    <button type="submit">Tải lên</button>
+</form>
+<br>
+<p>Kết quả Mức độ phụ thuộc γ_B(C): <strong>{{ data }}</strong> </p>
+<br>
+<div id="excelData"></div>
+</div>
+
+
+<style>
+  #excelData table {
+    border-collapse: collapse; /* Đảm bảo các đường viền không bị chồng lên nhau */
+    width: 100%; /* Tùy chỉnh độ rộng */
+  }
+
+  #excelData table, #excelData th, #excelData td {
+    border: 1px solid black; /* Thêm viền đen cho bảng, tiêu đề và ô */
+  }
+
+  #excelData th, #excelData td {
+    padding: 8px; /* Khoảng cách bên trong ô */
+    text-align: left; /* Căn trái nội dung trong ô */
+  }
+
+  /* Làm nổi bật hàng đầu tiên */
+  #excelData tr:first-child th, #excelData tr:first-child td {
+    background-color: #ffd700; /* Màu nền vàng nổi bật */
+    font-weight: bold; /* In đậm nội dung */
+    color: #000; /* Màu chữ đen */
+  }
+  #excelData{
+      width: 80%;
+      margin-left:10%;
+
+  }
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+
+      document.getElementById('fileInput').addEventListener('change', function(event) {
+          const file = event.target.files[0];
+        
+          if (file) {
+            const reader = new FileReader();
+        
+            reader.onload = function(e) {
+              const data = new Uint8Array(e.target.result);
+              const workbook = XLSX.read(data, { type: 'array' });
+        
+              // Lấy dữ liệu từ sheet đầu tiên
+              const firstSheetName = workbook.SheetNames[0];
+              const worksheet = workbook.Sheets[firstSheetName];
+              const sheetData = XLSX.utils.sheet_to_html(worksheet);
+        
+              // Hiển thị dữ liệu trong div với bảng đã được áp dụng CSS
+              document.getElementById('excelData').innerHTML = sheetData;
+            };
+        
+            reader.readAsArrayBuffer(file); // Đọc file dưới dạng ArrayBuffer
+          } else {
+            alert('Vui lòng chọn một file Excel.');
+          }
+        });
+        
+        </script>
+{% endblock %}
+
+

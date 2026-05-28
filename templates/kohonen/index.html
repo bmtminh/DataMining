@@ -1,0 +1,64 @@
+{% extends 'base.html' %} {% block title %}Mạng Kohonen{% endblock %} {% block
+content %}
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Phân cụm bằng Mạng Kohonen (SOM)</h2>
+  <div class="card shadow-sm p-4 mx-auto" style="max-width: 600px">
+    <form
+      action="{{ url_for('action_kohonen') }}"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label class="form-label fw-bold"
+          >Chọn file Excel (Chỉ chứa dữ liệu số):</label
+        >
+        <input
+          type="file"
+          class="form-control"
+          name="file"
+          accept=".xlsx, .xls"
+          required
+        />
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-bold">Số lượng cụm (k):</label>
+        <input
+          type="number"
+          class="form-control"
+          name="k"
+          required
+          placeholder="Ví dụ: 3"
+        />
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-bold"
+          >Learning Rate ban đầu (Tốc độ học):</label
+        >
+        <input
+          type="number"
+          step="0.01"
+          class="form-control"
+          name="lr"
+          value="0.1"
+          max="1"
+          min="0.01"
+        />
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-bold"
+          >Số vòng lặp tối đa (Max Iterations):</label
+        >
+        <input
+          type="number"
+          class="form-control"
+          name="max_iters"
+          value="100"
+        />
+      </div>
+      <button type="submit" class="btn btn-primary w-100">
+        Chạy Thuật Toán Kohonen
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

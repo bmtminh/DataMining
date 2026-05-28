@@ -1,0 +1,71 @@
+{% extends "base.html" %} {% block title %}Phân lớp dữ liệu{% endblock %} {%
+block content %}
+<div class="container mt-5" id="bth3">
+  <h2>Phân lớp Dữ Liệu</h2>
+  <p>
+    Upload file Excel và thử nghiệm với thuật toán Naïve Bayes (Có và không làm
+    trơn).
+  </p>
+
+  <!-- Form tải file Excel -->
+  <form
+    action="{{ url_for('action_native') }}"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <div class="mb-3">
+      <label for="fileInput" class="form-label">Upload File Excel</label>
+      <input
+        type="file"
+        class="form-control"
+        id="fileInput"
+        name="fileInput"
+        accept=".xlsx,.xls"
+        required
+      />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Tỷ lệ tập Test (%):</label>
+      <input
+        type="number"
+        class="form-control"
+        name="test_size"
+        value="20"
+        min="10"
+        max="90"
+      />
+      <small class="text-muted"
+        >Ví dụ: 20 nghĩa là lấy 20% dữ liệu để Test, 80% để Train.</small
+      >
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Phân tích</button>
+  </form>
+
+  <!-- Hiển thị kết quả phân lớp -->
+  {% if accuracy_nb_no_smoothing is not none %}
+  <div class="mt-4">
+    <h4>Kết quả phân lớp Naïve Bayes:</h4>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Thuật toán</th>
+          <th>Độ chính xác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Naïve Bayes (Không làm trơn)</td>
+          <td>{{ accuracy_nb_no_smoothing }}</td>
+        </tr>
+        <tr>
+          <td>Naïve Bayes (Có làm trơn)</td>
+          <td>{{ accuracy_nb_with_smoothing }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %} {% block title %}Trang chủ - Đồ án Khai phá dữ liệu{%
+endblock %} {% block content %}
+<div class="container py-5">
+  <!-- Phần Tiêu đề giới thiệu -->
+  <div class="row justify-content-center">
+    <div class="col-lg-10 text-center mb-5">
+      <h1 class="display-5 fw-bold" style="color: #1e293b">ĐỒ ÁN MÔN HỌC</h1>
+      <h2 class="h3 text-muted mb-4">
+        Ứng Dụng Thuật Toán Khai Phá Dữ Liệu (Data Mining)
+      </h2>
+      <hr
+        class="w-25 mx-auto mb-4"
+        style="border-top: 3px solid #38bdf8; opacity: 1"
+      />
+      <p class="lead text-secondary">
+        Hệ thống web mô phỏng và tính toán các thuật toán học máy bao gồm: Phân
+        cụm (K-Means, Kohonen), Phân lớp (Naïve Bayes, ID3), Luật kết hợp
+        (Apriori) và Lý thuyết Tập thô.
+      </p>
+    </div>
+  </div>
+
+  <!-- Phần Bảng thông tin chi tiết -->
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg border-0" style="border-radius: 12px">
+        <div
+          class="card-header text-white text-center py-3"
+          style="background-color: #1e293b; border-radius: 12px 12px 0 0"
+        >
+          <h4 class="mb-0 fw-bold" style="color: #38bdf8">THÔNG TIN ĐỒ ÁN</h4>
+        </div>
+        <div class="card-body p-4 bg-white">
+          <table class="table table-borderless fs-6 mb-0">
+            <tbody>
+              <tr>
+                <th
+                  scope="row"
+                  class="text-end"
+                  style="width: 45%; color: #64748b"
+                >
+                  Trường:
+                </th>
+                <td class="fw-bold" style="color: #1e293b">
+                  Đại học Công nghệ Thông tin (UIT)
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-end" style="color: #64748b">
+                  Môn học:
+                </th>
+                <td class="fw-bold" style="color: #1e293b">
+                  Khai thác dữ liệu - IS252.Q21
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-end" style="color: #64748b">
+                  Giảng viên hướng dẫn:
+                </th>
+                <td class="fw-bold" style="color: #0284c7">Mai Xuân Hùng</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-end" style="color: #64748b">
+                  Sinh viên thực hiện:
+                </th>
+                <td class="fw-bold" style="color: #1e293b">
+                  Nguyễn Thanh Hiển - 22520419; Trần Bình Minh - 22520887
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

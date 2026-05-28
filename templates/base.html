@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}My Flask App{% endblock %}</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+      .navbar {
+        background: linear-gradient(135deg, #007bff 0%, #00c6ff 100%);
+        border-bottom: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Logo và text */
+      .navbar-brand,
+      .navbar-nav .nav-link {
+        color: #ffffff !important;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+      }
+
+      .navbar-nav .nav-link:hover,
+      .navbar-nav .nav-link.active {
+        color: #ffe600 !important;
+        text-shadow: 0 0 8px rgba(255, 230, 0, 0.4);
+      }
+
+      .dropdown-menu {
+        background-color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        padding: 10px 0;
+      }
+
+      .dropdown-menu .dropdown-item {
+        color: #495057;
+        font-weight: 500;
+        padding: 8px 20px;
+        transition: all 0.2s ease;
+      }
+
+      .dropdown-menu .dropdown-item:hover {
+        background-color: #f0f8ff; /* Alice Blue */
+        color: #007bff;
+        transform: translateX(5px);
+      }
+
+      body {
+        background-color: #f4f7f6;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      main {
+        flex: 1;
+        padding: 40px 30px;
+        margin: 40px auto;
+        width: 100%;
+        max-width: 1200px;
+        background-color: #ffffff;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+        border-radius: 16px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: #007bff;
+        font-weight: 800;
+        margin-bottom: 25px;
+      }
+
+      footer {
+        background: linear-gradient(135deg, #007bff 0%, #00c6ff 100%);
+        color: #f8fafc;
+        text-align: center;
+        padding: 25px 0;
+        margin-top: auto;
+        font-size: 15px;
+        box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      footer strong {
+        color: #ffe600;
+        letter-spacing: 0.5px;
+        font-size: 16px;
+      }
+
+      footer a {
+        color: #ffe600;
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{{ url_for('index') }}">🌟 Data Mining</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavDropdown"
+          aria-controls="navbarNavDropdown"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon" style="filter: invert(1)"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav ms-auto">
+            <!-- ms-auto đẩy menu sang phải cho thoáng -->
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="{{ url_for('index') }}"
+                >HOME</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('hesotuongquan_index') }}"
+                >HỆ SỐ TƯƠNG QUAN</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('tapphobien_index') }}"
+                >TẬP PHỔ BIẾN & LUẬT KẾT HỢP</a
+              >
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                PHÂN LỚP DỮ LIỆU
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('gain_index') }}"
+                    >Thuật toán ID3 (Gain)</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('gini1_index') }}"
+                    >Thuật toán Gini</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('native_index') }}"
+                    >Naïve Bayes (Có/Không làm trơn)</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                TẬP THÔ
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="{{ url_for('xapxitrenduoi_index') }}"
+                    >Tính xấp xỉ trên, xấp xỉ dưới</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="{{ url_for('rutgontaptho_index') }}"
+                    >Tìm rút gọn của tập thô</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="{{ url_for('khaosatsuphuthuoc_index') }}"
+                    >Phụ thuộc thuộc tính</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                GOM CỤM
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('kmean_index') }}"
+                    >Giải thuật K-Means</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('kohonen_index') }}"
+                    >Giải thuật mạng Kohonen</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer>
+      © 2026 Đồ án Khai thác dữ liệu<br />
+      Thực hiện bởi: <strong>Nguyễn Thanh Hiển - 22520419; Trần Bình Minh - 22520887</strong>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+
+
+
+{% extends "base.html" %}
+
+{% block title %}Tính xấp xỉ trên, xấp xỉ dưới và độ chính xác tập thô{% endblock %}
+
+{% block content %}
+
+<h1 style=" text-align: center;">Tính xấp xỉ trên, xấp xỉ dưới và độ chính xác tập thô</h1>
+<div style="margin: 30px;">
+
+<h2>LowerBX:</h2>
+<ul>
+    {% for id in Lower_BX %}
+        <li>{{ id }}</li>
+    {% endfor %}
+</ul>
+
+<h2>UpperX:</h2>
+<ul>
+    {% for id in Upper_X %}
+        <li>{{ id }}</li>
+    {% endfor %}
+</ul>
+
+<h3>Độ chính xác của tập thô: {{ accuracy }}</h3>
+</div>
+{% endblock %}
+
+
+
+
+

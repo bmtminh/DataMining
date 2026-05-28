@@ -1,0 +1,123 @@
+{% extends "base.html" %} {% block title %}TẬP PHỔ BIẾN VÀ LUẬT KẾT HỢP{%
+endblock %} {% block content %}
+<h1 style="text-align: center">TẬP PHỔ BIẾN VÀ LUẬT KẾT HỢP</h1>
+<div style="margin: 30px">
+  <div class="container mt-5">
+    <form
+      action="{{ url_for('action_tapphobien') }}"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+      <div class="form-group">
+        <label for="file">Chọn file dữ liệu (CSV hoặc Excel):</label>
+        <input
+          id="fileInput"
+          type="file"
+          class="form-control"
+          name="file"
+          required
+        />
+      </div>
+      <div class="mb-3">
+        <label class="form-label"
+          >Min Support (Độ hỗ trợ tối thiểu - vd: 0.4):</label
+        >
+        <input
+          type="number"
+          step="0.01"
+          class="form-control"
+          name="min_support"
+          value="0.4"
+        />
+      </div>
+      <div class="mb-3">
+        <label class="form-label"
+          >Min Confidence (Độ tin cậy tối thiểu - vd: 0.7):</label
+        >
+        <input
+          type="number"
+          step="0.01"
+          class="form-control"
+          name="min_confidence"
+          value="0.7"
+        />
+      </div>
+      <button type="submit" class="btn btn-primary">Tải lên</button>
+    </form>
+
+    <br />
+    <h4>Tập phổ biến:</h4>
+    <div>{{ frequent_itemsets_html|safe }}</div>
+
+    <h4>Tập phổ biến tối đại:</h4>
+    <div><pre>{{ maximal_itemsets_html|safe }}</pre></div>
+
+    <h4>Luật kết hợp:</h4>
+    <div>{{ rules_html|safe }}</div>
+    <br />
+    <div id="excelData"></div>
+  </div>
+
+  <style>
+    #excelData table {
+      border-collapse: collapse; /* Đảm bảo các đường viền không bị chồng lên nhau */
+      width: 100%; /* Tùy chỉnh độ rộng */
+    }
+
+    #excelData table,
+    #excelData th,
+    #excelData td {
+      border: 1px solid black; /* Thêm viền đen cho bảng, tiêu đề và ô */
+    }
+
+    #excelData th,
+    #excelData td {
+      padding: 8px; /* Khoảng cách bên trong ô */
+      text-align: left; /* Căn trái nội dung trong ô */
+    }
+
+    /* Làm nổi bật hàng đầu tiên */
+    #excelData tr:first-child th,
+    #excelData tr:first-child td {
+      background-color: #ffd700; /* Màu nền vàng nổi bật */
+      font-weight: bold; /* In đậm nội dung */
+      color: #000; /* Màu chữ đen */
+    }
+    #excelData {
+      width: 80%;
+      margin-left: 10%;
+    }
+  </style>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+    //id="fileInput"
+    document
+      .getElementById("fileInput")
+      .addEventListener("change", function (event) {
+        const file = event.target.files[0];
+
+        if (file) {
+          const reader = new FileReader();
+
+          reader.onload = function (e) {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: "array" });
+
+            // Lấy dữ liệu từ sheet đầu tiên
+            const firstSheetName = workbook.SheetNames[0];
+            const worksheet = workbook.Sheets[firstSheetName];
+            const sheetData = XLSX.utils.sheet_to_html(worksheet);
+
+            // Hiển thị dữ liệu trong div với bảng đã được áp dụng CSS
+            document.getElementById("excelData").innerHTML = sheetData;
+          };
+
+          reader.readAsArrayBuffer(file); // Đọc file dưới dạng ArrayBuffer
+        } else {
+          alert("Vui lòng chọn một file Excel.");
+        }
+      });
+  </script>
+  {% endblock %}
+</div>

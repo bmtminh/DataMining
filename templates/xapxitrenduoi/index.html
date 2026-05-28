@@ -1,0 +1,119 @@
+
+
+
+
+
+{% extends "base.html" %}
+
+{% block title %}Tính xấp xỉ trên, xấp xỉ dưới và độ chính xác tập thô{% endblock %}
+
+{% block content %}
+<h1 style=" text-align: center;">Tính xấp xỉ trên, xấp xỉ dưới và độ chính xác tập thô</h1>
+<div style="margin: 30px;">
+
+<form action="{{ url_for('action_xapxitrenduoi') }}"  method="post" enctype="multipart/form-data">
+    <label for="file">Chọn file Excel:</label>
+    <input id="fileInput" type="file" name="file" required><br><br>
+    
+    <label for="col1">Thuộc tính 1 (Troi):</label>
+    <input type="text" name="col1" required><br><br>
+    
+    <label for="col2">Thuộc tính 2 (Gio):</label>
+    <input type="text" name="col2" required><br><br>
+    
+    <label for="col_qd">Thuộc tính quyết định (Ketqua):</label>
+    <input type="text" name="col_qd" required><br><br>
+    
+    <label for="value">Giá trị tập quyết định (e.g., Mua):</label>
+    <input type="text" name="value" required><br><br>
+    
+    <button type="submit">Tải lên và tính toán</button>
+    
+</form>
+<br>
+
+<h2>LowerBX:</h2>
+<ul>
+    {% for id in Lower_BX %}
+        <li>{{ id }}</li>
+    {% endfor %}
+</ul>
+
+<h2>UpperX:</h2>
+<ul>
+    {% for id in Upper_X %}
+        <li>{{ id }}</li>
+    {% endfor %}
+</ul>
+
+<h3>Độ chính xác của tập thô: {{ accuracy }}</h3>
+</div>
+<br>
+<div id="excelData"></div>
+</div>
+
+
+<style>
+  
+  #excelData table {
+    border-collapse: collapse; /* Đảm bảo các đường viền không bị chồng lên nhau */
+    width: 100%; /* Tùy chỉnh độ rộng */
+  }
+
+  #excelData table, #excelData th, #excelData td {
+    border: 1px solid black; /* Thêm viền đen cho bảng, tiêu đề và ô */
+  }
+
+  #excelData th, #excelData td {
+    padding: 8px; /* Khoảng cách bên trong ô */
+    text-align: left; /* Căn trái nội dung trong ô */
+  }
+
+  /* Làm nổi bật hàng đầu tiên */
+  #excelData tr:first-child th, #excelData tr:first-child td {
+    background-color: #ffd700; /* Màu nền vàng nổi bật */
+    font-weight: bold; /* In đậm nội dung */
+    color: #000; /* Màu chữ đen */
+  }
+  #excelData{
+      width: 80%;
+      margin-left:10%;
+
+  }
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+//id="fileInput"
+      document.getElementById('fileInput').addEventListener('change', function(event) {
+          const file = event.target.files[0];
+        
+          if (file) {
+            const reader = new FileReader();
+        
+            reader.onload = function(e) {
+              const data = new Uint8Array(e.target.result);
+              const workbook = XLSX.read(data, { type: 'array' });
+        
+              // Lấy dữ liệu từ sheet đầu tiên
+              const firstSheetName = workbook.SheetNames[0];
+              const worksheet = workbook.Sheets[firstSheetName];
+              const sheetData = XLSX.utils.sheet_to_html(worksheet);
+        
+              // Hiển thị dữ liệu trong div với bảng đã được áp dụng CSS
+              document.getElementById('excelData').innerHTML = sheetData;
+            };
+        
+            reader.readAsArrayBuffer(file); // Đọc file dưới dạng ArrayBuffer
+          } else {
+            alert('Vui lòng chọn một file Excel.');
+          }
+        });
+        
+        </script>
+{% endblock %}
+
+
+
+
+

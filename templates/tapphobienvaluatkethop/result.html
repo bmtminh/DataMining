@@ -1,0 +1,28 @@
+
+
+
+
+
+{% extends "base.html" %}
+
+{% block title %}TẬP	PHỔ	BIẾN	VÀ	 LUẬT KẾT	HỢP{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Apriori Algorithm Results</h2>
+
+    <h4>Tập phổ biến:</h4>
+    <div>{{ frequent_itemsets_html|safe }}</div>
+
+    <h4>Tập phổ biến tối đại:</h4>
+    <div><pre>{{ maximal_itemsets_html|safe }}</pre></div>
+
+    <h4>Luật kết hợp:</h4>
+    <div>{{ rules_html|safe }}</div>
+</div>
+{% endblock %}
+
+
+
+
+

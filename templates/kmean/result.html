@@ -1,0 +1,24 @@
+
+{% extends "base.html" %}
+
+{% block title %}Kết quả phân cụm{% endblock %}
+
+{% block content %}
+
+<h1 style=" text-align: center;">Phân cụm K-means</h1>
+<div style="margin: 30px;">
+
+    <h2>Tâm cụm cuối cùng:</h2>
+    <pre>
+    {% for centroid in result['centroids'] %}
+    Tâm cụm {{ loop.index }}: {{ centroid }}
+    {% endfor %}
+    </pre>
+
+ 
+
+    <h2>Dữ liệu với nhãn cụm:</h2>
+    {{ result['data_with_labels']|safe }}
+
+</div>
+{% endblock %}

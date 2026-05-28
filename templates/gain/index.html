@@ -1,0 +1,89 @@
+
+
+
+
+
+
+{% extends "base.html" %}
+
+{% block title %}Gain{% endblock %}
+
+{% block content %}
+
+
+      
+<style>
+  body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      text-align: center;
+  }
+  h1 {
+      color: #333;
+  }
+  img {
+      max-width: 100%;
+      height: auto;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+  }
+  form {
+      margin: 20px;
+  }
+  input[type="file"] {
+      margin: 10px 0;
+  }
+  button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+  }
+  button:hover {
+      background-color: #45a049;
+  }
+  table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 80%;
+  }
+  table, th, td {
+      border: 1px solid #ddd;
+  }
+  th, td {
+      padding: 8px;
+      text-align: center;
+  }
+  th {
+      background-color: #f2f2f2;
+  }
+</style>
+
+<div class="container">
+  <h1>Thuật toán ID3 (Gain)</h1>
+  <form action="{{ url_for('action_gain') }}" method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".xlsx" required>
+      <button type="submit">Upload and Generate Tree</button>
+  </form>
+  {% if gain_scores %}
+      <h2>Information Gain for Each Attribute</h2>
+      <table>
+          <tr>
+              <th>Attribute</th>
+              <th>Information Gain</th>
+          </tr>
+          {% for feature, gain in gain_scores.items() %}
+          <tr>
+              <td>{{ feature }}</td>
+              <td>{{ "%.4f"|format(gain) }}</td>
+          </tr>
+          {% endfor %}
+      </table>
+  {% endif %}
+  {% if image_path %}
+      <p>The generated decision tree is shown below:</p>
+      <img src="{{ image_path }}" alt="Decision Tree">
+  {% endif %}
+</div>
+{% endblock %}
